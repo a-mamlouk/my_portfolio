@@ -4,8 +4,8 @@
 // data-i18n="key" attribute is swapped with the matching entry below.
 // ========================================
 window.I18N_EN = {
-  "meta.title": "Anas MAMLOUK — QA & Acceptance Engineer",
-  "meta.description": "Portfolio of Anas MAMLOUK, ISTQB® certified QA & Acceptance Engineer.",
+  "meta.title": "Anas MAMLOUK — QA Automation & Acceptance Engineer",
+  "meta.description": "Portfolio of Anas MAMLOUK, ISTQB® certified QA Automation & Acceptance Engineer.",
 
   "nav.about": "About",
   "nav.skills": "Skills",
@@ -18,7 +18,7 @@ window.I18N_EN = {
 
   "about.title": "About",
   "about.p1": `I'm <strong>Anas</strong> 👋, an <a href="https://www.istqb.org/" target="_blank" rel="noopener">ISTQB®</a>
-    certified <strong>QA & Acceptance Engineer</strong>, currently at <strong>ExpertNow</strong>
+    certified <strong>QA Automation & Acceptance Engineer</strong>, currently at <strong>ExpertNow</strong>
     on assignment with <a href="https://www.darva.com/" target="_blank" rel="noopener">DARVA</a>.`,
   "about.p2": `My day-to-day: writing and running test cases, automating web tests with
     <strong>PlayWright</strong>, <strong>Cypress</strong> and <strong>Robot Framework</strong>,
@@ -48,7 +48,7 @@ window.I18N_EN = {
   "skills.soft3": "Parallel releases",
 
   "exp.title": "Professional experience",
-  "exp.en.role": "QA & Acceptance Engineer",
+  "exp.en.role": "QA Automation & Acceptance Engineer",
   "exp.en.date": "08/2023 — Present",
 
   "exp.darva.title": `Assignment with <a href="https://www.darva.com/" target="_blank" rel="noopener">DARVA</a> — Home insurance digital factory`,
