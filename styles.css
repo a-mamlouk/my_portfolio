@@ -986,3 +986,67 @@ a.chip:hover {
 a.cert:hover .cert__verify {
   text-shadow: 0 0 8px var(--cyan);
 }
+
+/* ========================================
+   LANGUAGE SWITCH
+   ======================================== */
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.lang-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(0, 240, 255, 0.04);
+}
+
+.lang-switch button {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  padding: 5px 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-switch .flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  opacity: 0.6;
+  transition: opacity 0.25s;
+}
+
+.lang-switch button:hover .flag,
+.lang-switch button[aria-pressed="true"] .flag {
+  opacity: 1;
+}
+
+.lang-switch button:hover {
+  color: #fff;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  color: var(--bg);
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+@media (max-width: 900px) {
+  .header__right {
+    gap: 12px;
+  }
+}

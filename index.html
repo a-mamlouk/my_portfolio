@@ -23,19 +23,42 @@
 
     <header class="site-header">
       <a href="#accueil" class="logo"><span class="logo__bracket">&lt;</span>AM<span class="logo__bracket">/&gt;</span></a>
-      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav>
-        <ul>
-          <li><a href="#apropos">À propos</a></li>
-          <li><a href="#competences">Compétences</a></li>
-          <li><a href="#experience">Expérience</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#formation">Formation</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="header__right">
+        <nav>
+          <ul>
+            <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+            <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+            <li><a href="#experience" data-i18n="nav.experience">Expérience</a></li>
+            <li><a href="#certifications" data-i18n="nav.certs">Certifications</a></li>
+            <li><a href="#formation" data-i18n="nav.education">Formation</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Langue / Language">
+          <button type="button" data-lang="fr" aria-pressed="true">
+            <svg class="flag" viewBox="0 0 3 2" aria-hidden="true">
+              <rect width="1" height="2" x="0" fill="#0055A4" />
+              <rect width="1" height="2" x="1" fill="#FFFFFF" />
+              <rect width="1" height="2" x="2" fill="#EF4135" />
+            </svg>
+            FR
+          </button>
+          <button type="button" data-lang="en" aria-pressed="false">
+            <svg class="flag" viewBox="0 0 60 30" aria-hidden="true">
+              <clipPath id="uk-clip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+              <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6" />
+              <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-clip)" stroke="#C8102E" stroke-width="4" />
+              <path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10" />
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+            </svg>
+            EN
+          </button>
+        </div>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -45,10 +68,14 @@
           <p class="mono hero__tag">&gt; system.boot("portfolio")</p>
           <h1 class="glitch" data-text="Anas MAMLOUK">Anas MAMLOUK</h1>
           <p class="hero__role">
-            <span class="typed" data-words="Ingénieur QA & Homologation|ISTQB® Certified Tester|Automatisation PlayWright|Tests API Postman"></span><span class="caret">|</span>
+            <span
+              class="typed"
+              data-words="Ingénieur QA & Homologation|ISTQB® Certified Tester|Automatisation PlayWright|Tests API Postman"
+              data-words-en="QA & Acceptance Engineer|ISTQB® Certified Tester|PlayWright Automation|API Testing with Postman"
+            ></span><span class="caret">|</span>
           </p>
           <div class="hero__actions">
-            <a href="#experience" class="btn btn--primary">Voir mon parcours</a>
+            <a href="#experience" class="btn btn--primary" data-i18n="hero.cta">Voir mon parcours</a>
             <a href="https://www.linkedin.com/in/anas-mamlouk/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn ↗</a>
           </div>
         </div>
@@ -56,7 +83,7 @@
           <div class="avatar-ring">
             <img
               src="https://avatars.githubusercontent.com/u/110764932?v=4"
-              alt="Photo de profil d'Anas MAMLOUK"
+              alt="Anas MAMLOUK"
             />
           </div>
           <div class="avatar-badge mono">ISTQB® CTFL</div>
@@ -65,32 +92,32 @@
 
       <!-- ================= À PROPOS ================= -->
       <section id="apropos" class="reveal">
-        <h2 class="section-title"><span class="mono">01.</span> À propos</h2>
+        <h2 class="section-title"><span class="mono">01.</span> <span data-i18n="about.title">À propos</span></h2>
         <div class="card glass about">
-          <p>
+          <p data-i18n="about.p1">
             Je suis <strong>Anas</strong> 👋, <strong>Ingénieur QA & Homologation</strong>
             certifié <a href="https://www.istqb.org/" target="_blank" rel="noopener">ISTQB®</a>,
             actuellement chez <strong>ExpertNow</strong> en prestation auprès de
             <a href="https://www.darva.com/" target="_blank" rel="noopener">DARVA</a>.
           </p>
-          <p>
+          <p data-i18n="about.p2">
             Mon quotidien : rédiger et exécuter des cas de test, automatiser les tests web avec
             <strong>PlayWright</strong>, <strong>Cypress</strong> et <strong>Robot Framework</strong>,
             tester les API avec <strong>Postman</strong>, intégrer les tests dans des pipelines
             <strong>Jenkins</strong>, et accompagner l'homologation des partenaires jusqu'à leur mise en production.
           </p>
-          <p>
+          <p data-i18n="about.p3">
             J'évolue dans des environnements <strong>Agile / SAFe (Scrum-Kanban)</strong>, avec un goût
             pour l'adaptabilité, l'apprentissage continu, la coopération en équipe et la gestion de
             plusieurs projets ou releases en parallèle.
           </p>
           <div class="langs">
-            <h3 class="mono">// Langues</h3>
+            <h3 class="mono" data-i18n="about.langs">// Langues</h3>
             <ul class="lang-list">
-              <li><span>Arabe</span><span class="bar"><i style="--w: 100%"></i></span><em>Maternelle</em></li>
-              <li><span>Français</span><span class="bar"><i style="--w: 95%"></i></span><em>Bilingue</em></li>
-              <li><span>Anglais</span><span class="bar"><i style="--w: 85%"></i></span><em>Excellent niveau</em></li>
-              <li><span>Espagnol</span><span class="bar"><i style="--w: 25%"></i></span><em>Notions</em></li>
+              <li><span data-i18n="lang.ar">Arabe</span><span class="bar"><i style="--w: 100%"></i></span><em data-i18n="lang.ar.lvl">Maternelle</em></li>
+              <li><span data-i18n="lang.fr">Français</span><span class="bar"><i style="--w: 95%"></i></span><em data-i18n="lang.fr.lvl">Bilingue</em></li>
+              <li><span data-i18n="lang.en">Anglais</span><span class="bar"><i style="--w: 85%"></i></span><em data-i18n="lang.en.lvl">Excellent niveau</em></li>
+              <li><span data-i18n="lang.es">Espagnol</span><span class="bar"><i style="--w: 25%"></i></span><em data-i18n="lang.es.lvl">Notions</em></li>
             </ul>
           </div>
         </div>
@@ -98,17 +125,17 @@
 
       <!-- ================= COMPÉTENCES ================= -->
       <section id="competences" class="reveal">
-        <h2 class="section-title"><span class="mono">02.</span> Compétences</h2>
+        <h2 class="section-title"><span class="mono">02.</span> <span data-i18n="skills.title">Compétences</span></h2>
         <div class="skills-grid">
           <div class="card glass skill-card">
-            <h3>Langages de programmation</h3>
+            <h3 data-i18n="skills.lang">Langages de programmation</h3>
             <div class="chips">
               <a class="chip" href="https://developer.mozilla.org/fr/docs/Web/JavaScript" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" onerror="this.remove()" />JavaScript</a>
               <a class="chip" href="https://www.typescriptlang.org/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" onerror="this.remove()" />TypeScript</a>
             </div>
           </div>
           <div class="card glass skill-card">
-            <h3>Outils d'automatisation</h3>
+            <h3 data-i18n="skills.auto">Outils d'automatisation</h3>
             <div class="chips">
               <a class="chip" href="https://robotframework.org/" target="_blank" rel="noopener">🤖 Robot Framework</a>
               <a class="chip" href="https://www.cypress.io/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cypressio/cypressio-original.svg" alt="" onerror="this.remove()" />Cypress</a>
@@ -119,7 +146,7 @@
             </div>
           </div>
           <div class="card glass skill-card">
-            <h3>Environnements de développement</h3>
+            <h3 data-i18n="skills.ide">Environnements de développement</h3>
             <div class="chips">
               <a class="chip" href="https://visualstudio.microsoft.com/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" onerror="this.remove()" />Microsoft Visual Studio</a>
               <a class="chip" href="https://www.jetbrains.com/idea/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/intellij/intellij-original.svg" alt="" onerror="this.remove()" />IntelliJ</a>
@@ -127,7 +154,7 @@
             </div>
           </div>
           <div class="card glass skill-card">
-            <h3>Gestion de projet & de tests</h3>
+            <h3 data-i18n="skills.mgmt">Gestion de projet & de tests</h3>
             <div class="chips">
               <a class="chip" href="https://www.atlassian.com/software/jira" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" alt="" onerror="this.remove()" />Jira</a>
               <a class="chip" href="https://www.atlassian.com/software/confluence" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/confluence/confluence-original.svg" alt="" onerror="this.remove()" />Confluence</a>
@@ -136,7 +163,7 @@
             </div>
           </div>
           <div class="card glass skill-card">
-            <h3>Intégration continue & versioning</h3>
+            <h3 data-i18n="skills.ci">Intégration continue & versioning</h3>
             <div class="chips">
               <a class="chip" href="https://about.gitlab.com/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg" alt="" onerror="this.remove()" />GitLab</a>
               <a class="chip" href="https://github.com/" target="_blank" rel="noopener"><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" onerror="this.remove()" />GitHub</a>
@@ -145,14 +172,14 @@
             </div>
           </div>
           <div class="card glass skill-card">
-            <h3>Méthodologies & savoir-être</h3>
+            <h3 data-i18n="skills.method">Méthodologies & savoir-être</h3>
             <div class="chips">
               <a class="chip" href="https://scaledagileframework.com/" target="_blank" rel="noopener">Agile / SAFe®</a>
               <a class="chip" href="https://scrumguides.org/" target="_blank" rel="noopener">Scrum</a>
               <span class="chip">Kanban</span>
-              <span class="chip">Adaptabilité</span>
-              <span class="chip">Apprentissage continu</span>
-              <span class="chip">Releases en parallèle</span>
+              <span class="chip" data-i18n="skills.soft1">Adaptabilité</span>
+              <span class="chip" data-i18n="skills.soft2">Apprentissage continu</span>
+              <span class="chip" data-i18n="skills.soft3">Releases en parallèle</span>
             </div>
           </div>
         </div>
@@ -160,7 +187,7 @@
 
       <!-- ================= EXPÉRIENCE ================= -->
       <section id="experience" class="reveal">
-        <h2 class="section-title"><span class="mono">03.</span> Expérience professionnelle</h2>
+        <h2 class="section-title"><span class="mono">03.</span> <span data-i18n="exp.title">Expérience professionnelle</span></h2>
 
         <div class="timeline">
           <!-- ExpertNow -->
@@ -169,28 +196,28 @@
             <div class="card glass job">
               <header class="job__header">
                 <div>
-                  <h3>Ingénieur QA & Homologation</h3>
+                  <h3 data-i18n="exp.en.role">Ingénieur QA & Homologation</h3>
                   <p class="job__company">ExpertNow</p>
                 </div>
-                <span class="job__date mono">08/2023 — Aujourd'hui</span>
+                <span class="job__date mono" data-i18n="exp.en.date">08/2023 — Aujourd'hui</span>
               </header>
 
               <details class="mission" open>
                 <summary>
-                  <span>Prestation auprès de <a href="https://www.darva.com/" target="_blank" rel="noopener">DARVA</a> — Usine digitale habitation</span>
-                  <span class="mono small">03/2024 — Aujourd'hui</span>
+                  <span data-i18n="exp.darva.title">Prestation auprès de <a href="https://www.darva.com/" target="_blank" rel="noopener">DARVA</a> — Usine digitale habitation</span>
+                  <span class="mono small" data-i18n="exp.darva.date">03/2024 — Aujourd'hui</span>
                 </summary>
-                <p class="muted">
+                <p class="muted" data-i18n="exp.darva.desc">
                   Client proposant des solutions Internet pour les métiers de l'assurance.
                 </p>
 
                 <div class="project">
-                  <h4>▹ Projet Sinapps-IRD</h4>
-                  <p class="muted">
+                  <h4 data-i18n="exp.sinapps.title">▹ Projet Sinapps-IRD</h4>
+                  <p class="muted" data-i18n="exp.sinapps.desc">
                     Application web permettant aux assureurs de créer des dossiers, missions et prestations,
                     afin de gérer les dossiers de sinistres des assurés.
                   </p>
-                  <ul>
+                  <ul data-i18n="exp.sinapps.list">
                     <li>Rédaction, structuration et mise à jour des cas de test Squash.</li>
                     <li>Relecture technique et amélioration des cas de test rédigés par l'équipe dans les versions.</li>
                     <li>Exécution manuelle des scénarios fonctionnels : cas passants, règles de gestion (cas non passants), tests exploratoires.</li>
@@ -200,12 +227,12 @@
                 </div>
 
                 <div class="project">
-                  <h4>▹ Projet Suite Assuré</h4>
-                  <p class="muted">
+                  <h4 data-i18n="exp.suite.title">▹ Projet Suite Assuré</h4>
+                  <p class="muted" data-i18n="exp.suite.desc">
                     Application web satellite de Sinapps-IRD permettant à l'assuré de suivre l'avancement de sa
                     prestation (expertise ou réparation).
                   </p>
-                  <ul>
+                  <ul data-i18n="exp.suite.list">
                     <li>Rédaction, structuration et mise à jour des cas de test Squash marché et spécifiques assureurs (wording et couleurs).</li>
                     <li>Conception, développement et maintien des tests automatisés PlayWright.</li>
                     <li>Intégration des tests automatisés dans un pipeline nightly orchestré via Jenkins (jobs, schedule et reporting par email).</li>
@@ -214,16 +241,16 @@
                 </div>
 
                 <div class="project">
-                  <h4>▹ Projet <a href="https://www.guidewire.com/products/core-products/claimcenter" target="_blank" rel="noopener">ClaimCenter</a></h4>
-                  <ul>
+                  <h4 data-i18n="exp.claim.title">▹ Projet <a href="https://www.guidewire.com/products/core-products/claimcenter" target="_blank" rel="noopener">ClaimCenter</a></h4>
+                  <ul data-i18n="exp.claim.list">
                     <li>Conception, développement et maintien des tests automatisés PlayWright.</li>
                     <li>Points hebdomadaires avec l'équipe Guidewire Canada pour suivre l'avancement du projet.</li>
                   </ul>
                 </div>
 
                 <div class="project">
-                  <h4>▹ Homologation des partenaires DARVA</h4>
-                  <ul>
+                  <h4 data-i18n="exp.homol.title">▹ Homologation des partenaires DARVA</h4>
+                  <ul data-i18n="exp.homol.list">
                     <li>Planification des réunions avec les partenaires souhaitant intégrer Sinapps-IRD ou ajouter d'autres commandes sur leurs SI.</li>
                     <li>Vérification du respect des règles mises en place par DARVA afin de protéger le SI de DARVA et du partenaire.</li>
                     <li>Vérification de la qualité et de la conformité des données poussées lors des sessions d'homologation.</li>
@@ -233,21 +260,21 @@
                 </div>
 
                 <div class="env">
-                  <span class="mono">ENV&gt;</span> JIRA · Confluence · Squash · PlayWright · Postman · Agile · VS Code · Jenkins
+                  <span class="mono">ENV&gt;</span> <span data-i18n="exp.darva.env">JIRA · Confluence · Squash · PlayWright · Postman · Agile · VS Code · Jenkins</span>
                 </div>
               </details>
 
               <details class="mission">
                 <summary>
-                  <span>Projet au forfait — groupe du secteur du paiement B2B/B2C</span>
+                  <span data-i18n="exp.pay.title">Projet au forfait — groupe du secteur du paiement B2B/B2C</span>
                   <span class="mono small">08/2023 — 03/2024</span>
                 </summary>
-                <p class="muted">
+                <p class="muted" data-i18n="exp.pay.desc">
                   Application web permettant aux clients d'accéder aux produits, de les acheter et d'ajouter leurs
                   employés sur le plan acheté. Elle permet aussi aux agents de créer, modifier et valider les pistes,
                   opportunités et remontées clients depuis Salesforce.
                 </p>
-                <ul>
+                <ul data-i18n="exp.pay.list">
                   <li>Identification et recueil des besoins des Product Owners.</li>
                   <li>Élaboration du plan de test, conception, automatisation et exécution des cas de test, reporting des résultats et coordination entre les équipes.</li>
                   <li>Exécution de tests positifs et négatifs sur l'environnement web, signalement des défaillances.</li>
@@ -268,7 +295,7 @@
             <div class="card glass job">
               <header class="job__header">
                 <div>
-                  <h3>Spécialiste QA</h3>
+                  <h3 data-i18n="exp.ip.role">Spécialiste QA</h3>
                   <p class="job__company">Infraplus</p>
                 </div>
                 <span class="job__date mono">01/2021 — 08/2023</span>
@@ -276,14 +303,14 @@
 
               <details class="mission" open>
                 <summary>
-                  <span>Projet « MisterPromo » — client Owl Com</span>
+                  <span data-i18n="exp.mp.title">Projet « MisterPromo » — client Owl Com</span>
                   <span class="mono small">11/2022 — 07/2023</span>
                 </summary>
-                <p class="muted">
+                <p class="muted" data-i18n="exp.mp.desc">
                   Application web et mobile e-commerce : achat de produits par les clients, gestion et validation des
                   commandes par les agents depuis le back-office.
                 </p>
-                <ul>
+                <ul data-i18n="exp.mp.list">
                   <li>Identification et recueil des besoins des Directions métiers / Product Owners.</li>
                   <li>Participation à l'élaboration des cas de test.</li>
                   <li>Exécution de tests positifs et négatifs sur environnements web et Android.</li>
@@ -298,13 +325,13 @@
 
               <details class="mission">
                 <summary>
-                  <span>Projet <a href="https://felcloud.io/" target="_blank" rel="noopener">FelCloud</a></span>
+                  <span data-i18n="exp.fc.title">Projet <a href="https://felcloud.io/" target="_blank" rel="noopener">FelCloud</a></span>
                   <span class="mono small">03/2022 — 10/2022</span>
                 </summary>
-                <p class="muted">
+                <p class="muted" data-i18n="exp.fc.desc">
                   Fournisseur de cloud public proposant une API REST payante pour la gestion des ressources cloud.
                 </p>
-                <ul>
+                <ul data-i18n="exp.fc.list">
                   <li>Plan de test, conception, automatisation, exécution et reporting des cas de test.</li>
                   <li>Exécution de tests positifs et négatifs, reporting des défaillances.</li>
                   <li>Exécution des TNR, rédaction des PV de recette.</li>
@@ -317,11 +344,11 @@
 
               <details class="mission">
                 <summary>
-                  <span>Projet « GetAway travel and services » — client owlcom.tn</span>
+                  <span data-i18n="exp.ga.title">Projet « GetAway travel and services » — client owlcom.tn</span>
                   <span class="mono small">01/2021 — 02/2022</span>
                 </summary>
-                <p class="muted">Application web de courtage de réservations pour les agences de voyage.</p>
-                <ul>
+                <p class="muted" data-i18n="exp.ga.desc">Application web de courtage de réservations pour les agences de voyage.</p>
+                <ul data-i18n="exp.ga.list">
                   <li>Plan de test, conception, automatisation, exécution et reporting ; coordination Dev / QA.</li>
                   <li>Exécution de tests positifs et négatifs, reporting des défaillances.</li>
                   <li>Exécution des TNR, rédaction des PV de recette.</li>
@@ -340,20 +367,20 @@
             <div class="card glass job">
               <header class="job__header">
                 <div>
-                  <h3>Technicien Support IT</h3>
+                  <h3 data-i18n="exp.it.role">Technicien Support IT</h3>
                   <p class="job__company">UPS France · Amazon France · Bouygues Télécom</p>
                 </div>
                 <span class="job__date mono">06/2019 — 12/2020</span>
               </header>
               <details class="mission">
-                <summary><span>Détails des missions</span></summary>
-                <ul>
+                <summary><span data-i18n="exp.it.details">Détails des missions</span></summary>
+                <ul data-i18n="exp.it.list">
                   <li><strong>UPS France</strong> — assistance technique aux utilisateurs : résolution des erreurs d'installation, problèmes d'utilisation et problèmes techniques bloquants ; support par téléphone, email, chat ou en personne.</li>
                   <li><strong>Amazon France</strong> — support technique multicanal, maîtrise des produits supportés et escalade à l'équipe de développement des problèmes à corriger dans une future mise à jour.</li>
                   <li><strong>Bouygues Télécom</strong> — support technique multicanal et interventions de dépannage sur les produits Bouygues Télécom.</li>
                 </ul>
                 <div class="env">
-                  <span class="mono">ENV&gt;</span> CRM Salesforce · Windows Active Directory · Windows Server · Réseaux LAN / WAN
+                  <span class="mono">ENV&gt;</span> <span data-i18n="exp.it.env">CRM Salesforce · Windows Active Directory · Windows Server · Réseaux LAN / WAN</span>
                 </div>
               </details>
             </div>
@@ -363,31 +390,31 @@
 
       <!-- ================= CERTIFICATIONS ================= -->
       <section id="certifications" class="reveal">
-        <h2 class="section-title"><span class="mono">04.</span> Certifications & formations</h2>
+        <h2 class="section-title"><span class="mono">04.</span> <span data-i18n="certs.title">Certifications & formations</span></h2>
         <div class="cert-grid">
           <a class="card glass cert cert--featured" href="http://scr.istqb.org/?name=Mamlouk&amp;number=90046&amp;orderBy=relevancy&amp;orderDirection=&amp;dateStart=&amp;dateEnd=&amp;expiryStart=&amp;expiryEnd=&amp;certificationBody=&amp;examProvider=&amp;certificationLevel=&amp;country=&amp;resultsPerPage=10" target="_blank" rel="noopener">
             <span class="cert__icon">🏅</span>
             <span class="cert__title">ISTQB® Foundation Level</span>
             <span class="cert__sub">Certified Tester</span>
-            <span class="cert__verify mono">Vérifier ↗</span>
+            <span class="cert__verify mono" data-i18n="certs.verify">Vérifier ↗</span>
           </a>
           <a class="card glass cert" href="https://downloads.robocorp.com/certificates/level1/b8e5b173-10b6-4435-9cfe-0e90a1be94f7.pdf" target="_blank" rel="noopener">
             <span class="cert__icon">🤖</span>
             <span class="cert__title">Robocorp / Robot Framework</span>
             <span class="cert__sub">Build a robot</span>
-            <span class="cert__verify mono">Certificat ↗</span>
+            <span class="cert__verify mono" data-i18n="certs.cert">Certificat ↗</span>
           </a>
           <a class="card glass cert" href="https://downloads.robocorp.com/certificates/level2/7fdb5da6-1a26-4277-9bd1-af2831a70760.pdf" target="_blank" rel="noopener">
             <span class="cert__icon">🤖</span>
             <span class="cert__title">Robocorp / Robot Framework</span>
             <span class="cert__sub">Automation Developer</span>
-            <span class="cert__verify mono">Certificat ↗</span>
+            <span class="cert__verify mono" data-i18n="certs.cert">Certificat ↗</span>
           </a>
           <a class="card glass cert" href="https://verify.skilljar.com/c/9z8ra5acuptq" target="_blank" rel="noopener">
             <span class="cert__icon">⚙️</span>
             <span class="cert__title">Tricentis Tosca Fundamentals</span>
             <span class="cert__sub">Automating web application testing (AS1)</span>
-            <span class="cert__verify mono">Certificat ↗</span>
+            <span class="cert__verify mono" data-i18n="certs.cert">Certificat ↗</span>
           </a>
           <a class="card glass cert" href="https://api.badgr.io/public/assertions/MA99Ve2QTUyTXl2PdXdqqg" target="_blank" rel="noopener">
             <span class="cert__icon">🚀</span>
@@ -403,66 +430,66 @@
           </a>
           <div class="card glass cert">
             <span class="cert__icon">🔄</span>
-            <span class="cert__title">Formation Agile Scrum</span>
+            <span class="cert__title" data-i18n="certs.scrum">Formation Agile Scrum</span>
             <span class="cert__sub">&nbsp;</span>
           </div>
           <div class="card glass cert">
             <span class="cert__icon">🏢</span>
-            <span class="cert__title">Formation Scaled Agile Framework®</span>
+            <span class="cert__title" data-i18n="certs.safe">Formation Scaled Agile Framework®</span>
             <span class="cert__sub">SAFe®</span>
           </div>
           <div class="card glass cert">
             <span class="cert__icon">☁️</span>
             <span class="cert__title">Salesforce Certified Administrator</span>
-            <span class="cert__sub">Formation et préparation</span>
+            <span class="cert__sub" data-i18n="certs.sf">Formation et préparation</span>
           </div>
           <div class="card glass cert">
             <span class="cert__icon">🎭</span>
             <span class="cert__title">Cypress & PlayWright</span>
-            <span class="cert__sub">Formation Web Automation Testing tools</span>
+            <span class="cert__sub" data-i18n="certs.web">Formation Web Automation Testing tools</span>
           </div>
         </div>
       </section>
 
       <!-- ================= FORMATION ================= -->
       <section id="formation" class="reveal">
-        <h2 class="section-title"><span class="mono">05.</span> Formation</h2>
+        <h2 class="section-title"><span class="mono">05.</span> <span data-i18n="edu.title">Formation</span></h2>
         <div class="edu-grid">
           <div class="card glass edu">
             <span class="edu__year mono">2020</span>
-            <h3>Mastère professionnel en mécatronique</h3>
-            <p class="muted">Institut Supérieur des Études Technologiques de Radès</p>
+            <h3 data-i18n="edu.master">Mastère professionnel en mécatronique</h3>
+            <p class="muted" data-i18n="edu.iset">Institut Supérieur des Études Technologiques de Radès</p>
           </div>
           <div class="card glass edu">
             <span class="edu__year mono">2017</span>
-            <h3>Licence appliquée en génie électrique, électricité industrielle</h3>
-            <p class="muted">Institut Supérieur des Études Technologiques de Radès</p>
+            <h3 data-i18n="edu.licence">Licence appliquée en génie électrique, électricité industrielle</h3>
+            <p class="muted" data-i18n="edu.iset">Institut Supérieur des Études Technologiques de Radès</p>
           </div>
           <div class="card glass edu">
             <span class="edu__year mono">2014</span>
-            <h3>Baccalauréat en sciences expérimentales</h3>
-            <p class="muted">Lycée Ibn Abi Dhiaf, La Marsa</p>
+            <h3 data-i18n="edu.bac">Baccalauréat en sciences expérimentales</h3>
+            <p class="muted" data-i18n="edu.lycee">Lycée Ibn Abi Dhiaf, La Marsa</p>
           </div>
         </div>
 
         <div class="card glass hobbies">
-          <h3 class="mono">// Hors connexion</h3>
-          <p>J'aime les jeux vidéo :</p>
+          <h3 class="mono" data-i18n="hobbies.title">// Hors connexion</h3>
+          <p data-i18n="hobbies.intro">J'aime les jeux vidéo :</p>
           <div class="chips">
-            <a class="chip" href="https://www.leagueoflegends.com/fr-fr/" target="_blank" rel="noopener">⚔️ League of Legends <em>MOBA</em></a>
-            <a class="chip" href="https://worldofwarcraft.blizzard.com/fr-fr/" target="_blank" rel="noopener">🐉 World of Warcraft <em>MMORPG</em></a>
-            <a class="chip" href="https://playvalorant.com/fr-fr/" target="_blank" rel="noopener">🎯 Valorant</a>
+            <a class="chip" href="https://www.leagueoflegends.com/" target="_blank" rel="noopener">⚔️ League of Legends <em>MOBA</em></a>
+            <a class="chip" href="https://worldofwarcraft.blizzard.com/" target="_blank" rel="noopener">🐉 World of Warcraft <em>MMORPG</em></a>
+            <a class="chip" href="https://playvalorant.com/" target="_blank" rel="noopener">🎯 Valorant</a>
             <a class="chip" href="https://mariokart8.nintendo.com/" target="_blank" rel="noopener">🏎️ Mario Kart</a>
           </div>
-          <p>… ainsi que la marche 🚶 et les animes japonais 🎌.</p>
+          <p data-i18n="hobbies.outro">… ainsi que la marche 🚶 et les animes japonais 🎌.</p>
         </div>
       </section>
 
       <!-- ================= CONTACT ================= -->
       <section id="contact" class="reveal">
-        <h2 class="section-title"><span class="mono">06.</span> Contact</h2>
+        <h2 class="section-title"><span class="mono">06.</span> <span data-i18n="contact.title">Contact</span></h2>
         <div class="card glass contact">
-          <p class="mono contact__prompt">&gt; ouvrir_canal --destinataire "Anas"</p>
+          <p class="mono contact__prompt" data-i18n="contact.prompt">&gt; ouvrir_canal --destinataire "Anas"</p>
           <div class="contact__links">
             <a href="https://www.linkedin.com/in/anas-mamlouk/" target="_blank" rel="noopener" class="contact__link">
               <img src="Ressources/images/linkedin.png" alt="" />
@@ -482,9 +509,10 @@
     </main>
 
     <footer class="site-footer">
-      <p class="mono">© <span id="year"></span> Anas MAMLOUK — tous les tests sont au vert ✔</p>
+      <p class="mono">© <span id="year"></span> Anas MAMLOUK — <span data-i18n="footer">tous les tests sont au vert ✔</span></p>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
