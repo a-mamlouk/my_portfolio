@@ -1,150 +1,490 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <title>Anas MAMLOUK — Ingénieur QA & Homologation</title>
+    <meta
+      name="description"
+      content="Portfolio d'Anas MAMLOUK, Ingénieur QA & Homologation certifié ISTQB®."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <h1>My Portfolio</h1>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a href="#accueil" class="logo"><span class="logo__bracket">&lt;</span>AM<span class="logo__bracket">/&gt;</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <nav>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#experience">Expérience</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#formation">Formation</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </header>
 
-    <section id="about">
-      <h2>About Me</h2>
-      <div class="container container--shadowed">
-        <div class="main-content">
-          <p>
-            I'm Anas 👋 <br />
-            🕵️Quality Assurance Engineer | 🌐Exploring the Digital Realm
-            |🧪Debugging Enthusiast | 🎮 When I'm not debugging, i am doing dungeons on Azeroth.
+    <main>
+      <!-- ================= HERO ================= -->
+      <section id="accueil" class="hero">
+        <div class="hero__text">
+          <p class="mono hero__tag">&gt; system.boot("portfolio")</p>
+          <h1 class="glitch" data-text="Anas MAMLOUK">Anas MAMLOUK</h1>
+          <p class="hero__role">
+            <span class="typed" data-words="Ingénieur QA & Homologation|ISTQB® Certified Tester|Automatisation PlayWright|Tests API Postman"></span><span class="caret">|</span>
           </p>
-          <p>
-            Throughout my career, I have collaborated with diverse teams to
-            meticulously test websites, striving to identify and address any
-            issues before they reach the end-user.
-          </p>
-          <p>
-            My testing experience includes manual and automated testing, using
-            softwares such as : RobotFramework, Cypress, and Playwright.
-          </p>
-          <p>
-            I am also familiar with Agile methodologies, such as Scrum and
-            Kanban, also the SAFe® methologie for an enterprise scale.
-          </p>
-          <p>
-            I use Jira, Confluence, and XRay to manage my testing activities
-            and document my tests. In my current projet I'm using Squash TM to
-            manage my test cases and test plans. <br />
-            I also use Git and GitHub to manage my code and collaborate with my
-            team.
-          </p>
-          <p>i also like puns:</p>
-          <p class="project__title">
-            Why did the software tester stay calm during the bug infestation? <br>
-            Because they knew how to "debug" the situation! 🐞
-          </p>
+          <div class="hero__actions">
+            <a href="#experience" class="btn btn--primary">Voir mon parcours</a>
+            <a href="https://www.linkedin.com/in/anas-mamlouk/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn ↗</a>
+          </div>
         </div>
-        <div class="sidebar">
-          <img
-            class="profile-img"
-            src="https://avatars.githubusercontent.com/u/110764932?v=4"
-            alt="Anas MAMLOUK github picture"
-          />
+        <div class="hero__avatar">
+          <div class="avatar-ring">
+            <img
+              src="https://avatars.githubusercontent.com/u/110764932?v=4"
+              alt="Photo de profil d'Anas MAMLOUK"
+            />
+          </div>
+          <div class="avatar-badge mono">ISTQB® CTFL</div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="project">
-        <h3 class="project__title">QA specialist, ExpertNow</h3>
-        <p>
-          Automation tester in a platforms publisher for insurance companies
-          <ul>
-          <li>Requirement Analysis : Review and understand business requirements and user stories related to the insurance website.</li>
-          <li>Manual Testing : Execute manual test cases to verify the functionality of different modules such as policy purchase, claims processing, and user account management.</li>
-          <li>Automation Testing : Develop and run automated test scripts for repetitive tasks using Postman for HTTPS requests and PlayWright for FrontEnd.</li>
-          <li>Bug Reporting and Tracking : Log any defects found during testing in a bug tracking tool like Jira and collaborate with developers for fixes.</li>
-          <li>Regression Testing : Re-run existing test cases to ensure that new code changes do not adversely affect existing functionalities.</li>
-          <li>Test Documentation : Maintain detailed documentation of test plans, test cases, test results, and bug reports for future reference.</li>
-          </ul>
-        </p>
-        <p>
-          Also I was part of a :
-          <ul>
-          <li>Training and preparation for the Salesforce Certified Administrator Certification</li>
-          <li>Training on automation tools Cypress and Playwright</li>
-          <li>Training and preparation for the AS1 certification on the TOSCA tool</li>
-          </ul>
-        </p>
-      </div>
-      <div class="project">
-        <h3 class="project__title">QA specialist, InfraPlus</h3>
+      <!-- ================= À PROPOS ================= -->
+      <section id="apropos" class="reveal">
+        <h2 class="section-title"><span class="mono">01.</span> À propos</h2>
+        <div class="card glass about">
           <p>
-            Project "MisterPromo" at the client "owlcom.tn"
-            <ul>
-            <li>Identify and gather the requirements of Business Departments / Product Owners.</li>
-            <li>Participate in the creation of test cases.</li>
-            <li>Execute positive and negative tests in the web environment.</li>
-            <li>Execute positive and negative tests in the Android environment.</li>
-            <li>Execute non-regression tests (NRT).</li>
-            <li>Build functional scenarios to automate tests using Robot Framework.</li>
-            <li>Report defects.</li>
-            </ul>
+            Je suis <strong>Anas</strong> 👋, <strong>Ingénieur QA & Homologation</strong>
+            certifié <a href="https://www.istqb.org/" target="_blank" rel="noopener">ISTQB®</a>,
+            actuellement chez <strong>ExpertNow</strong> en prestation auprès de
+            <a href="https://www.darva.com/" target="_blank" rel="noopener">DARVA</a>.
           </p>
           <p>
-            Project "FelCloud" at the client "FelCloud"
-            <ul>
-            <li>Execution of positive and negative tests.</li>
-            <li>Reporting defects.</li>
-            <li>Execution of non-regression tests (NRT).</li>
-            <li>Reporting and drafting test reports.</li>
-            <li>Building functional scenarios to automate tests with Cypress and Postman.</li>
-            </ul>
+            Mon quotidien : rédiger et exécuter des cas de test, automatiser les tests web avec
+            <strong>PlayWright</strong>, <strong>Cypress</strong> et <strong>Robot Framework</strong>,
+            tester les API avec <strong>Postman</strong>, intégrer les tests dans des pipelines
+            <strong>Jenkins</strong>, et accompagner l'homologation des partenaires jusqu'à leur mise en production.
           </p>
           <p>
-            Project "GetAway travel & services" at the client "owlcom.tn" 
-            <ul>
-            <li>Execution of positive and negative tests.</li>
-            <li>Reporting defects.</li>
-            <li>Execution of non-regression tests (NRT).</li>
-            <li>Building functional scenarios to automate test with Robot Framework.</li>
-            </ul>
+            J'évolue dans des environnements <strong>Agile / SAFe (Scrum-Kanban)</strong>, avec un goût
+            pour l'adaptabilité, l'apprentissage continu, la coopération en équipe et la gestion de
+            plusieurs projets ou releases en parallèle.
           </p>
-      </div>
-    </section>
+          <div class="langs">
+            <h3 class="mono">// Langues</h3>
+            <ul class="lang-list">
+              <li><span>Arabe</span><span class="bar"><i style="--w: 100%"></i></span><em>Maternelle</em></li>
+              <li><span>Français</span><span class="bar"><i style="--w: 95%"></i></span><em>Bilingue</em></li>
+              <li><span>Anglais</span><span class="bar"><i style="--w: 85%"></i></span><em>Excellent niveau</em></li>
+              <li><span>Espagnol</span><span class="bar"><i style="--w: 25%"></i></span><em>Notions</em></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-    <section id="contact">
-      <h2>Contact Me</h2>
-      <p>
-        <img class="contact-icon" src="Ressources/images/linkedin.png" alt="LinkedIn icon" />
-        <a href="https://www.linkedin.com/in/anas-mamlouk" target="_blank">https://www.linkedin.com/in/anas-mamlouk</a>
-      </p>
-      <p> 
-        <img class="contact-icon" src="Ressources/images/email.png" alt="Gmail icon" />
-        <a href="mailto:anas.mamlouk@expertnow.fr">anas.mamlouk@expertnow.fr</a></p>
-      <p> 
-        <img class="contact-icon" src="Ressources/images/github.png" alt="GitHub icon" />
-        <a href="https://github.com/a-mamlouk" target="_blank">https://github.com/a-mamlouk</a></p>
-    </section>
+      <!-- ================= COMPÉTENCES ================= -->
+      <section id="competences" class="reveal">
+        <h2 class="section-title"><span class="mono">02.</span> Compétences</h2>
+        <div class="skills-grid">
+          <div class="card glass skill-card">
+            <h3>Langages de programmation</h3>
+            <div class="chips">
+              <a class="chip" href="https://developer.mozilla.org/fr/docs/Web/JavaScript" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" onerror="this.remove()" />JavaScript</a>
+              <a class="chip" href="https://www.typescriptlang.org/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" onerror="this.remove()" />TypeScript</a>
+            </div>
+          </div>
+          <div class="card glass skill-card">
+            <h3>Outils d'automatisation</h3>
+            <div class="chips">
+              <a class="chip" href="https://robotframework.org/" target="_blank" rel="noopener">🤖 Robot Framework</a>
+              <a class="chip" href="https://www.cypress.io/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cypressio/cypressio-original.svg" alt="" onerror="this.remove()" />Cypress</a>
+              <a class="chip" href="https://playwright.dev/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" alt="" onerror="this.remove()" />PlayWright</a>
+              <a class="chip" href="https://www.postman.com/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" onerror="this.remove()" />Postman</a>
+              <a class="chip" href="https://smartbear.com/product/ready-api/" target="_blank" rel="noopener">ReadyAPI</a>
+              <a class="chip" href="https://www.tricentis.com/products/automate-continuous-testing-tosca" target="_blank" rel="noopener">Tosca</a>
+            </div>
+          </div>
+          <div class="card glass skill-card">
+            <h3>Environnements de développement</h3>
+            <div class="chips">
+              <a class="chip" href="https://visualstudio.microsoft.com/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" onerror="this.remove()" />Microsoft Visual Studio</a>
+              <a class="chip" href="https://www.jetbrains.com/idea/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/intellij/intellij-original.svg" alt="" onerror="this.remove()" />IntelliJ</a>
+              <a class="chip" href="https://www.jetbrains.com/aqua/" target="_blank" rel="noopener">JetBrains Aqua</a>
+            </div>
+          </div>
+          <div class="card glass skill-card">
+            <h3>Gestion de projet & de tests</h3>
+            <div class="chips">
+              <a class="chip" href="https://www.atlassian.com/software/jira" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" alt="" onerror="this.remove()" />Jira</a>
+              <a class="chip" href="https://www.atlassian.com/software/confluence" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/confluence/confluence-original.svg" alt="" onerror="this.remove()" />Confluence</a>
+              <a class="chip" href="https://www.getxray.app/" target="_blank" rel="noopener">Xray</a>
+              <a class="chip" href="https://www.squashtest.com/" target="_blank" rel="noopener">Squash</a>
+            </div>
+          </div>
+          <div class="card glass skill-card">
+            <h3>Intégration continue & versioning</h3>
+            <div class="chips">
+              <a class="chip" href="https://about.gitlab.com/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg" alt="" onerror="this.remove()" />GitLab</a>
+              <a class="chip" href="https://github.com/" target="_blank" rel="noopener"><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" onerror="this.remove()" />GitHub</a>
+              <a class="chip" href="https://www.jenkins.io/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg" alt="" onerror="this.remove()" />Jenkins</a>
+              <a class="chip" href="https://git-scm.com/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" onerror="this.remove()" />Git</a>
+            </div>
+          </div>
+          <div class="card glass skill-card">
+            <h3>Méthodologies & savoir-être</h3>
+            <div class="chips">
+              <a class="chip" href="https://scaledagileframework.com/" target="_blank" rel="noopener">Agile / SAFe®</a>
+              <a class="chip" href="https://scrumguides.org/" target="_blank" rel="noopener">Scrum</a>
+              <span class="chip">Kanban</span>
+              <span class="chip">Adaptabilité</span>
+              <span class="chip">Apprentissage continu</span>
+              <span class="chip">Releases en parallèle</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <footer>
-      <p>
-        Copyright &copy; 2014 -
-        <script>
-          document.write(new Date().getFullYear());
-        </script>
-        Anas MAMLOUK
-      </p>
+      <!-- ================= EXPÉRIENCE ================= -->
+      <section id="experience" class="reveal">
+        <h2 class="section-title"><span class="mono">03.</span> Expérience professionnelle</h2>
+
+        <div class="timeline">
+          <!-- ExpertNow -->
+          <article class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="card glass job">
+              <header class="job__header">
+                <div>
+                  <h3>Ingénieur QA & Homologation</h3>
+                  <p class="job__company">ExpertNow</p>
+                </div>
+                <span class="job__date mono">08/2023 — Aujourd'hui</span>
+              </header>
+
+              <details class="mission" open>
+                <summary>
+                  <span>Prestation auprès de <a href="https://www.darva.com/" target="_blank" rel="noopener">DARVA</a> — Usine digitale habitation</span>
+                  <span class="mono small">03/2024 — Aujourd'hui</span>
+                </summary>
+                <p class="muted">
+                  Client proposant des solutions Internet pour les métiers de l'assurance.
+                </p>
+
+                <div class="project">
+                  <h4>▹ Projet Sinapps-IRD</h4>
+                  <p class="muted">
+                    Application web permettant aux assureurs de créer des dossiers, missions et prestations,
+                    afin de gérer les dossiers de sinistres des assurés.
+                  </p>
+                  <ul>
+                    <li>Rédaction, structuration et mise à jour des cas de test Squash.</li>
+                    <li>Relecture technique et amélioration des cas de test rédigés par l'équipe dans les versions.</li>
+                    <li>Exécution manuelle des scénarios fonctionnels : cas passants, règles de gestion (cas non passants), tests exploratoires.</li>
+                    <li>Tests API via Postman : création et exécution des collections, vérification des payloads JSON (envoi et réception), scripts pre-request et post-request pour variabiliser les données et analyser les retours.</li>
+                    <li>Maintien des tests automatisés de sanity existants.</li>
+                  </ul>
+                </div>
+
+                <div class="project">
+                  <h4>▹ Projet Suite Assuré</h4>
+                  <p class="muted">
+                    Application web satellite de Sinapps-IRD permettant à l'assuré de suivre l'avancement de sa
+                    prestation (expertise ou réparation).
+                  </p>
+                  <ul>
+                    <li>Rédaction, structuration et mise à jour des cas de test Squash marché et spécifiques assureurs (wording et couleurs).</li>
+                    <li>Conception, développement et maintien des tests automatisés PlayWright.</li>
+                    <li>Intégration des tests automatisés dans un pipeline nightly orchestré via Jenkins (jobs, schedule et reporting par email).</li>
+                    <li>Suivi et analyse des résultats PlayWright en local et en nightly : identification des anomalies et collaboration avec les équipes Dev & QA.</li>
+                  </ul>
+                </div>
+
+                <div class="project">
+                  <h4>▹ Projet <a href="https://www.guidewire.com/products/core-products/claimcenter" target="_blank" rel="noopener">ClaimCenter</a></h4>
+                  <ul>
+                    <li>Conception, développement et maintien des tests automatisés PlayWright.</li>
+                    <li>Points hebdomadaires avec l'équipe Guidewire Canada pour suivre l'avancement du projet.</li>
+                  </ul>
+                </div>
+
+                <div class="project">
+                  <h4>▹ Homologation des partenaires DARVA</h4>
+                  <ul>
+                    <li>Planification des réunions avec les partenaires souhaitant intégrer Sinapps-IRD ou ajouter d'autres commandes sur leurs SI.</li>
+                    <li>Vérification du respect des règles mises en place par DARVA afin de protéger le SI de DARVA et du partenaire.</li>
+                    <li>Vérification de la qualité et de la conformité des données poussées lors des sessions d'homologation.</li>
+                    <li>Élaboration des bilans d'homologation et formalisation des PV de recette pour autorisation de mise en production.</li>
+                    <li>Suivi et assistance des clients après leur entrée en production.</li>
+                  </ul>
+                </div>
+
+                <div class="env">
+                  <span class="mono">ENV&gt;</span> JIRA · Confluence · Squash · PlayWright · Postman · Agile · VS Code · Jenkins
+                </div>
+              </details>
+
+              <details class="mission">
+                <summary>
+                  <span>Projet au forfait — groupe du secteur du paiement B2B/B2C</span>
+                  <span class="mono small">08/2023 — 03/2024</span>
+                </summary>
+                <p class="muted">
+                  Application web permettant aux clients d'accéder aux produits, de les acheter et d'ajouter leurs
+                  employés sur le plan acheté. Elle permet aussi aux agents de créer, modifier et valider les pistes,
+                  opportunités et remontées clients depuis Salesforce.
+                </p>
+                <ul>
+                  <li>Identification et recueil des besoins des Product Owners.</li>
+                  <li>Élaboration du plan de test, conception, automatisation et exécution des cas de test, reporting des résultats et coordination entre les équipes.</li>
+                  <li>Exécution de tests positifs et négatifs sur l'environnement web, signalement des défaillances.</li>
+                  <li>Mise en œuvre des tests de non-régression.</li>
+                  <li>Rédaction des comptes rendus et priorisation des besoins de chaque version.</li>
+                  <li>Scénarios fonctionnels automatisés avec IntelliJ, Gherkin et Cucumber.</li>
+                </ul>
+                <div class="env">
+                  <span class="mono">ENV&gt;</span> JIRA · Confluence · Xray · Serenity BDD · Gherkin-Cucumber · Postman · Agile · Salesforce · IntelliJ · LambdaTest · Azure DevOps
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Infraplus -->
+          <article class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="card glass job">
+              <header class="job__header">
+                <div>
+                  <h3>Spécialiste QA</h3>
+                  <p class="job__company">Infraplus</p>
+                </div>
+                <span class="job__date mono">01/2021 — 08/2023</span>
+              </header>
+
+              <details class="mission" open>
+                <summary>
+                  <span>Projet « MisterPromo » — client Owl Com</span>
+                  <span class="mono small">11/2022 — 07/2023</span>
+                </summary>
+                <p class="muted">
+                  Application web et mobile e-commerce : achat de produits par les clients, gestion et validation des
+                  commandes par les agents depuis le back-office.
+                </p>
+                <ul>
+                  <li>Identification et recueil des besoins des Directions métiers / Product Owners.</li>
+                  <li>Participation à l'élaboration des cas de test.</li>
+                  <li>Exécution de tests positifs et négatifs sur environnements web et Android.</li>
+                  <li>Reporting des défaillances et exécution des TNR (tests de non-régression).</li>
+                  <li>Reporting et rédaction des PV de recette, priorisation des besoins pour chaque release.</li>
+                  <li>Automatisation d'un maximum de scénarios fonctionnels avec Robot Framework.</li>
+                </ul>
+                <div class="env">
+                  <span class="mono">ENV&gt;</span> JIRA · Confluence · Xray · Robot Framework · Postman · Agile
+                </div>
+              </details>
+
+              <details class="mission">
+                <summary>
+                  <span>Projet <a href="https://felcloud.io/" target="_blank" rel="noopener">FelCloud</a></span>
+                  <span class="mono small">03/2022 — 10/2022</span>
+                </summary>
+                <p class="muted">
+                  Fournisseur de cloud public proposant une API REST payante pour la gestion des ressources cloud.
+                </p>
+                <ul>
+                  <li>Plan de test, conception, automatisation, exécution et reporting des cas de test.</li>
+                  <li>Exécution de tests positifs et négatifs, reporting des défaillances.</li>
+                  <li>Exécution des TNR, rédaction des PV de recette.</li>
+                  <li>Automatisation des scénarios fonctionnels avec Cypress et Postman.</li>
+                </ul>
+                <div class="env">
+                  <span class="mono">ENV&gt;</span> JIRA · Confluence · Xray · Cypress · Postman · Agile
+                </div>
+              </details>
+
+              <details class="mission">
+                <summary>
+                  <span>Projet « GetAway travel and services » — client owlcom.tn</span>
+                  <span class="mono small">01/2021 — 02/2022</span>
+                </summary>
+                <p class="muted">Application web de courtage de réservations pour les agences de voyage.</p>
+                <ul>
+                  <li>Plan de test, conception, automatisation, exécution et reporting ; coordination Dev / QA.</li>
+                  <li>Exécution de tests positifs et négatifs, reporting des défaillances.</li>
+                  <li>Exécution des TNR, rédaction des PV de recette.</li>
+                  <li>Automatisation des scénarios fonctionnels avec Robot Framework.</li>
+                </ul>
+                <div class="env">
+                  <span class="mono">ENV&gt;</span> JIRA · Confluence · Xray · Robot Framework · Postman · Agile
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Support IT -->
+          <article class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="card glass job">
+              <header class="job__header">
+                <div>
+                  <h3>Technicien Support IT</h3>
+                  <p class="job__company">UPS France · Amazon France · Bouygues Télécom</p>
+                </div>
+                <span class="job__date mono">06/2019 — 12/2020</span>
+              </header>
+              <details class="mission">
+                <summary><span>Détails des missions</span></summary>
+                <ul>
+                  <li><strong>UPS France</strong> — assistance technique aux utilisateurs : résolution des erreurs d'installation, problèmes d'utilisation et problèmes techniques bloquants ; support par téléphone, email, chat ou en personne.</li>
+                  <li><strong>Amazon France</strong> — support technique multicanal, maîtrise des produits supportés et escalade à l'équipe de développement des problèmes à corriger dans une future mise à jour.</li>
+                  <li><strong>Bouygues Télécom</strong> — support technique multicanal et interventions de dépannage sur les produits Bouygues Télécom.</li>
+                </ul>
+                <div class="env">
+                  <span class="mono">ENV&gt;</span> CRM Salesforce · Windows Active Directory · Windows Server · Réseaux LAN / WAN
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= CERTIFICATIONS ================= -->
+      <section id="certifications" class="reveal">
+        <h2 class="section-title"><span class="mono">04.</span> Certifications & formations</h2>
+        <div class="cert-grid">
+          <a class="card glass cert cert--featured" href="http://scr.istqb.org/?name=Mamlouk&amp;number=90046&amp;orderBy=relevancy&amp;orderDirection=&amp;dateStart=&amp;dateEnd=&amp;expiryStart=&amp;expiryEnd=&amp;certificationBody=&amp;examProvider=&amp;certificationLevel=&amp;country=&amp;resultsPerPage=10" target="_blank" rel="noopener">
+            <span class="cert__icon">🏅</span>
+            <span class="cert__title">ISTQB® Foundation Level</span>
+            <span class="cert__sub">Certified Tester</span>
+            <span class="cert__verify mono">Vérifier ↗</span>
+          </a>
+          <a class="card glass cert" href="https://downloads.robocorp.com/certificates/level1/b8e5b173-10b6-4435-9cfe-0e90a1be94f7.pdf" target="_blank" rel="noopener">
+            <span class="cert__icon">🤖</span>
+            <span class="cert__title">Robocorp / Robot Framework</span>
+            <span class="cert__sub">Build a robot</span>
+            <span class="cert__verify mono">Certificat ↗</span>
+          </a>
+          <a class="card glass cert" href="https://downloads.robocorp.com/certificates/level2/7fdb5da6-1a26-4277-9bd1-af2831a70760.pdf" target="_blank" rel="noopener">
+            <span class="cert__icon">🤖</span>
+            <span class="cert__title">Robocorp / Robot Framework</span>
+            <span class="cert__sub">Automation Developer</span>
+            <span class="cert__verify mono">Certificat ↗</span>
+          </a>
+          <a class="card glass cert" href="https://verify.skilljar.com/c/9z8ra5acuptq" target="_blank" rel="noopener">
+            <span class="cert__icon">⚙️</span>
+            <span class="cert__title">Tricentis Tosca Fundamentals</span>
+            <span class="cert__sub">Automating web application testing (AS1)</span>
+            <span class="cert__verify mono">Certificat ↗</span>
+          </a>
+          <a class="card glass cert" href="https://api.badgr.io/public/assertions/MA99Ve2QTUyTXl2PdXdqqg" target="_blank" rel="noopener">
+            <span class="cert__icon">🚀</span>
+            <span class="cert__title">Badge Postman</span>
+            <span class="cert__sub">30 days developers</span>
+            <span class="cert__verify mono">Badge ↗</span>
+          </a>
+          <a class="card glass cert" href="https://api.badgr.io/public/assertions/pmf3QJSZTQWmp4dqNUuUBQ" target="_blank" rel="noopener">
+            <span class="cert__icon">🚀</span>
+            <span class="cert__title">Badge Postman</span>
+            <span class="cert__sub">15 days for tester challenge</span>
+            <span class="cert__verify mono">Badge ↗</span>
+          </a>
+          <div class="card glass cert">
+            <span class="cert__icon">🔄</span>
+            <span class="cert__title">Formation Agile Scrum</span>
+            <span class="cert__sub">&nbsp;</span>
+          </div>
+          <div class="card glass cert">
+            <span class="cert__icon">🏢</span>
+            <span class="cert__title">Formation Scaled Agile Framework®</span>
+            <span class="cert__sub">SAFe®</span>
+          </div>
+          <div class="card glass cert">
+            <span class="cert__icon">☁️</span>
+            <span class="cert__title">Salesforce Certified Administrator</span>
+            <span class="cert__sub">Formation et préparation</span>
+          </div>
+          <div class="card glass cert">
+            <span class="cert__icon">🎭</span>
+            <span class="cert__title">Cypress & PlayWright</span>
+            <span class="cert__sub">Formation Web Automation Testing tools</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FORMATION ================= -->
+      <section id="formation" class="reveal">
+        <h2 class="section-title"><span class="mono">05.</span> Formation</h2>
+        <div class="edu-grid">
+          <div class="card glass edu">
+            <span class="edu__year mono">2020</span>
+            <h3>Mastère professionnel en mécatronique</h3>
+            <p class="muted">Institut Supérieur des Études Technologiques de Radès</p>
+          </div>
+          <div class="card glass edu">
+            <span class="edu__year mono">2017</span>
+            <h3>Licence appliquée en génie électrique, électricité industrielle</h3>
+            <p class="muted">Institut Supérieur des Études Technologiques de Radès</p>
+          </div>
+          <div class="card glass edu">
+            <span class="edu__year mono">2014</span>
+            <h3>Baccalauréat en sciences expérimentales</h3>
+            <p class="muted">Lycée Ibn Abi Dhiaf, La Marsa</p>
+          </div>
+        </div>
+
+        <div class="card glass hobbies">
+          <h3 class="mono">// Hors connexion</h3>
+          <p>J'aime les jeux vidéo :</p>
+          <div class="chips">
+            <a class="chip" href="https://www.leagueoflegends.com/fr-fr/" target="_blank" rel="noopener">⚔️ League of Legends <em>MOBA</em></a>
+            <a class="chip" href="https://worldofwarcraft.blizzard.com/fr-fr/" target="_blank" rel="noopener">🐉 World of Warcraft <em>MMORPG</em></a>
+            <a class="chip" href="https://playvalorant.com/fr-fr/" target="_blank" rel="noopener">🎯 Valorant</a>
+            <a class="chip" href="https://mariokart8.nintendo.com/" target="_blank" rel="noopener">🏎️ Mario Kart</a>
+          </div>
+          <p>… ainsi que la marche 🚶 et les animes japonais 🎌.</p>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact" class="reveal">
+        <h2 class="section-title"><span class="mono">06.</span> Contact</h2>
+        <div class="card glass contact">
+          <p class="mono contact__prompt">&gt; ouvrir_canal --destinataire "Anas"</p>
+          <div class="contact__links">
+            <a href="https://www.linkedin.com/in/anas-mamlouk/" target="_blank" rel="noopener" class="contact__link">
+              <img src="Ressources/images/linkedin.png" alt="" />
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:anas.mamlouk@expertnow.fr" class="contact__link">
+              <img src="Ressources/images/email.png" alt="" />
+              <span>Email</span>
+            </a>
+            <a href="https://github.com/a-mamlouk" target="_blank" rel="noopener" class="contact__link">
+              <img src="Ressources/images/github.png" alt="" />
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="mono">© <span id="year"></span> Anas MAMLOUK — tous les tests sont au vert ✔</p>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
