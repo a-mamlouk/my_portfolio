@@ -27,33 +27,95 @@ nav.querySelectorAll("a").forEach((link) =>
 // Typing effect
 // ========================================
 const typed = document.querySelector(".typed");
-const words = typed.dataset.words.split("|");
+const typedWords = {
+  fr: typed.dataset.words.split("|"),
+  en: typed.dataset.wordsEn.split("|"),
+};
+let words = typedWords.fr;
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+let typingTimer = null;
 
-if (reduceMotion) {
-  typed.textContent = words[0];
-} else {
-  let wordIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
+function tick() {
+  const word = words[wordIndex];
+  charIndex += deleting ? -1 : 1;
+  typed.textContent = word.slice(0, charIndex);
 
-  const tick = () => {
-    const word = words[wordIndex];
-    charIndex += deleting ? -1 : 1;
-    typed.textContent = word.slice(0, charIndex);
+  let delay = deleting ? 35 : 75;
+  if (!deleting && charIndex === word.length) {
+    deleting = true;
+    delay = 1800;
+  } else if (deleting && charIndex === 0) {
+    deleting = false;
+    wordIndex = (wordIndex + 1) % words.length;
+    delay = 400;
+  }
+  typingTimer = setTimeout(tick, delay);
+}
 
-    let delay = deleting ? 35 : 75;
-    if (!deleting && charIndex === word.length) {
-      deleting = true;
-      delay = 1800;
-    } else if (deleting && charIndex === 0) {
-      deleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      delay = 400;
-    }
-    setTimeout(tick, delay);
-  };
+function startTyping(lang) {
+  words = typedWords[lang];
+  clearTimeout(typingTimer);
+  if (reduceMotion) {
+    typed.textContent = words[0];
+    return;
+  }
+  wordIndex = 0;
+  charIndex = 0;
+  deleting = false;
   tick();
 }
+
+// ========================================
+// Language switch (FR / EN)
+// ========================================
+const i18nElements = document.querySelectorAll("[data-i18n]");
+const metaDescription = document.querySelector('meta[name="description"]');
+const FR = {
+  "meta.title": document.title,
+  "meta.description": metaDescription.content,
+};
+i18nElements.forEach((el) => {
+  FR[el.dataset.i18n] = el.innerHTML;
+});
+const dictionaries = { fr: FR, en: window.I18N_EN || {} };
+
+function setLanguage(lang) {
+  if (!dictionaries[lang]) lang = "fr";
+  const dict = dictionaries[lang];
+
+  i18nElements.forEach((el) => {
+    const text = dict[el.dataset.i18n] ?? FR[el.dataset.i18n];
+    el.innerHTML = text;
+  });
+  document.title = dict["meta.title"];
+  metaDescription.content = dict["meta.description"];
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+  });
+
+  try {
+    localStorage.setItem("lang", lang);
+  } catch (e) {
+    /* storage unavailable (private mode / file://): ignore */
+  }
+  startTyping(lang);
+}
+
+document.querySelectorAll(".lang-switch button").forEach((btn) =>
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang))
+);
+
+let initialLang = "fr";
+try {
+  initialLang = localStorage.getItem("lang") || "fr";
+} catch (e) {
+  /* ignore */
+}
+setLanguage(initialLang);
 
 // ========================================
 // Reveal on scroll + active nav link
