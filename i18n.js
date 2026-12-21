@@ -9,12 +9,16 @@ window.I18N_EN = {
 
   "nav.about": "About",
   "nav.skills": "Skills",
-  "nav.experience": "Experience",
+  "nav.experience": "Experiences",
   "nav.certs": "Certifications",
   "nav.education": "Education",
   "nav.contact": "Contact",
 
   "hero.cta": "See my journey",
+  "hero.contact": "Get in touch",
+  "hero.desc": `<strong>ISTQB® certified QA Automation & Acceptance Engineer</strong>, specialised in designing and
+    automating functional and API tests with Playwright, Cypress, and Postman, as well as integrating tests
+    into CI/CD pipelines.`,
 
   "about.title": "About",
   "about.p1": `I'm <strong>Anas</strong> 👋, an <a href="https://www.istqb.org/" target="_blank" rel="noopener">ISTQB®</a>
@@ -101,7 +105,7 @@ window.I18N_EN = {
     <li>Automated functional scenarios with IntelliJ, Gherkin and Cucumber.</li>`,
 
   "exp.ip.role": "QA Specialist",
-  "exp.mp.title": "“MisterPromo” project — client Owl Com",
+  "exp.mp.title": `“<a href="https://www.misterpromo.fr" target="_blank" rel="noopener">MisterPromo</a>” project — client Owl Com`,
   "exp.mp.desc": `E-commerce web and mobile application: customers purchase products, while agents manage
     and validate orders from the back office.`,
   "exp.mp.list": `
@@ -120,7 +124,7 @@ window.I18N_EN = {
     <li>Running regression tests and writing test sign-off reports.</li>
     <li>Automating functional scenarios with Cypress and Postman.</li>`,
 
-  "exp.ga.title": "“GetAway travel and services” project — client owlcom.tn",
+  "exp.ga.title": `“<a href="https://www.getaway.tn/" target="_blank" rel="noopener">GetAway travel and services</a>” project — client owlcom.tn`,
   "exp.ga.desc": "Web application acting as a booking broker for travel agencies.",
   "exp.ga.list": `
     <li>Test planning, design, automation, execution and reporting; Dev / QA coordination.</li>
@@ -158,5 +162,5 @@ window.I18N_EN = {
   "contact.title": "Contact",
   "contact.prompt": '&gt; open_channel --to "Anas"',
 
-  "footer": "all tests are green ✔",
+  "footer": "all tests are <span class=\"text-green\">green ✔</span>",
 };
