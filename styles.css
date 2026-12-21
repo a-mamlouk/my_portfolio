@@ -200,9 +200,9 @@ nav a.active {
    ======================================== */
 
 main {
-  max-width: 1150px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 3vw, 32px);
 }
 
 section {
@@ -249,17 +249,39 @@ section {
    ======================================== */
 
 .hero {
-  min-height: min(calc(100vh - 70px), 820px);
+  min-height: min(calc(100vh - 110px), 680px);
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   align-items: center;
   gap: 40px;
+  padding: 30px 0 40px;
 }
 
 .hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--cyan);
-  margin: 0 0 12px;
-  font-size: 0.95rem;
+  margin: 0 0 22px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  flex: none;
+}
+
+.status-dot--green {
+  background: #19d27c;
+  box-shadow: 0 0 10px #19d27c;
 }
 
 .glitch {
@@ -311,21 +333,16 @@ section {
   94% { transform: translate(2px, 0); clip-path: inset(5% 0 80% 0); }
 }
 
-.hero__role {
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 2.2vw, 1.3rem);
-  color: var(--text);
-  min-height: 2em;
-  margin: 18px 0 30px;
+.hero__desc {
+  max-width: 560px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 24px 0 30px;
 }
 
-.caret {
-  color: var(--cyan);
-  animation: blink 1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
+.hero__desc strong {
+  color: #fff;
 }
 
 .hero__actions {
@@ -335,13 +352,27 @@ section {
 }
 
 .btn {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
   padding: 14px 26px;
-  border-radius: 8px;
+  border-radius: 10px;
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn svg,
+.hero__links svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .btn--primary {
@@ -358,7 +389,7 @@ section {
 
 .btn--ghost {
   color: var(--cyan);
-  border: 1px solid var(--cyan);
+  border: 1px solid rgba(0, 240, 255, 0.5);
 }
 
 .btn--ghost:hover {
@@ -366,21 +397,79 @@ section {
   transform: translateY(-2px);
 }
 
+.hero__links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.hero__links-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-right: 4px;
+}
+
+.hero__links a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: var(--muted);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.hero__links a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+  text-shadow: none;
+}
+
 .hero__avatar {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
 }
 
-.avatar-ring {
+.avatar-orbit {
   position: relative;
-  width: min(320px, 60vw);
+  width: min(400px, 78vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 240, 255, 0.35);
+  animation: spin 40s linear infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.orbit-dot--a { top: -5px; left: calc(50% - 5px); }
+.orbit-dot--b { bottom: 18%; right: 1%; width: 7px; height: 7px; background: var(--violet); box-shadow: 0 0 12px var(--violet); }
+
+.avatar-ring {
+  width: 82%;
   aspect-ratio: 1;
   border-radius: 50%;
-  padding: 6px;
-  background: conic-gradient(from 0deg, var(--cyan), var(--magenta), var(--violet), var(--cyan));
-  animation: spin 8s linear infinite;
-  box-shadow: 0 0 60px rgba(123, 92, 255, 0.45);
+  padding: 5px;
+  background: linear-gradient(135deg, #3d9bff, var(--violet) 50%, var(--magenta));
+  box-shadow: 0 0 60px rgba(123, 92, 255, 0.4);
+  animation: spin 40s linear infinite reverse;
 }
 
 .avatar-ring img {
@@ -388,8 +477,7 @@ section {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 6px solid var(--bg);
-  animation: spin 8s linear infinite reverse;
+  border: 4px solid var(--bg);
 }
 
 @keyframes spin {
@@ -397,16 +485,16 @@ section {
 }
 
 .avatar-badge {
-  position: absolute;
-  bottom: 8%;
-  right: 12%;
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  color: var(--cyan);
-  background: rgba(5, 6, 15, 0.85);
-  border: 1px solid var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  color: var(--text);
+  background: rgba(11, 14, 31, 0.9);
+  border: 1px solid rgba(0, 240, 255, 0.4);
   border-radius: 999px;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
 }
 
 /* ========================================
@@ -728,7 +816,8 @@ a.chip:hover {
   font-size: 0.95rem;
 }
 
-.cert--featured {
+.cert--featured,
+.cert--wide {
   grid-column: span 2;
   border-color: var(--magenta);
   background: linear-gradient(135deg, rgba(255, 43, 214, 0.15), rgba(0, 240, 255, 0.08));
@@ -856,14 +945,20 @@ a.chip:hover {
   .hero {
     grid-template-columns: 1fr;
     text-align: center;
-    padding-top: 40px;
+    padding-top: 20px;
   }
 
   .hero__avatar {
     order: -1;
   }
 
-  .hero__actions {
+  .hero__desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__actions,
+  .hero__links {
     justify-content: center;
   }
 
@@ -928,7 +1023,8 @@ a.chip:hover {
     grid-template-columns: 1fr;
   }
 
-  .cert--featured {
+  .cert--featured,
+  .cert--wide {
     grid-column: auto;
   }
 
@@ -1047,6 +1143,22 @@ a.cert:hover .cert__verify {
 
 @media (max-width: 900px) {
   .header__right {
-    gap: 12px;
+    gap: 8px;
   }
+  .lang-switch {
+    padding: 2px;
+  }
+  .lang-switch button {
+    font-size: 0.6rem;
+    padding: 3px 7px;
+    gap: 4px;
+  }
+  .lang-switch .flag {
+    width: 13px;
+    height: 9px;
+  }
+}
+
+.text-green {
+  color: #22c55e;
 }

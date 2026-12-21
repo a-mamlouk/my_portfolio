@@ -23,15 +23,22 @@ nav.querySelectorAll("a").forEach((link) =>
   })
 );
 
+// Close the menu when clicking/tapping outside of it
+document.addEventListener("click", (e) => {
+  if (!nav.classList.contains("open")) return;
+  if (nav.contains(e.target) || toggle.contains(e.target)) return;
+  nav.classList.remove("open");
+  toggle.setAttribute("aria-expanded", "false");
+});
+
 // ========================================
 // Typing effect
 // ========================================
 const typed = document.querySelector(".typed");
-const typedWords = {
-  fr: typed.dataset.words.split("|"),
-  en: typed.dataset.wordsEn.split("|"),
-};
-let words = typedWords.fr;
+const typedWords = typed
+  ? { fr: typed.dataset.words.split("|"), en: typed.dataset.wordsEn.split("|") }
+  : null;
+let words = typedWords ? typedWords.fr : [];
 let wordIndex = 0;
 let charIndex = 0;
 let deleting = false;
@@ -55,6 +62,7 @@ function tick() {
 }
 
 function startTyping(lang) {
+  if (!typed) return;
   words = typedWords[lang];
   clearTimeout(typingTimer);
   if (reduceMotion) {
